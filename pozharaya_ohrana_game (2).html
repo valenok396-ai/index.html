@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История пожарной охраны России — Викторина для огнеборцев</title>
+    <meta name="description" content="Интерактивная викторина по истории пожарной охраны России. 21 вопрос от 1649 года до наших дней. Для пожарных, курсантов и всех, кто интересуется службой.">
+    <meta name="theme-color" content="#ff3c00">
+    
+    <!-- Open Graph для красивого превью при отправке ссылки -->
+    <meta property="og:title" content="История пожарной охраны России — Викторина">
+    <meta property="og:description" content="Проверь свои знания! 21 вопрос по истории одной из старейших служб России. Для огнеборцев и всех интересующихся.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    
+    <!-- Иконка вкладки (эмодзи-пожарная машина) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚒</text></svg>">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Press+Start+2P&display=swap');
+
+        :root {
+            --bg-dark: #1a0a0a;
+            --bg-card: #2a1212;
+            --accent: #ff3c00;
+            --accent-light: #ff6b35;
+            --gold: #ffd700;
+            --text: #f5e6d3;
+            --correct: #2ecc71;
+            --wrong: #e74c3c;
+            --muted: #8a6a5a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2d0f0f 40%, #1a0a0a 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 60, 0, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 100, 0, 0.06) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 720px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 10px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 15px rgba(255, 60, 0, 0.6));
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Start screen */
+        .start-card {
+            background: var(--bg-card);
+            border: 2px solid rgba(255, 60, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .start-card p {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #d4c0a8;
+            font-size: 1.05rem;
+        }
+
+        .stats-preview {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .stat-item .label {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #cc2e00);
+            color: white;
+            box-shadow: 0 6px 20px rgba(255, 60, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 60, 0, 0.55);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-light);
+            border: 2px solid var(--accent);
+            margin-top: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 60, 0, 0.15);
+        }
+
+        /* Progress */
+        .progress-bar {
+            height: 8px;
+            background: #3a1f1f;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .question-counter {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* Question card */
+        .question-card {
+            background: var(--bg-card);
+            border: 2px solid rgba(255, 60, 0, 0.25);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #3a1f1f;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.05rem;
+            text-align: left;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover:not(.disabled) {
+            background: #4a2a2a;
+            border-color: rgba(255, 107, 53, 0.5);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--accent);
+            background: rgba(255, 60, 0, 0.2);
+        }
+
+        .option.correct {
+            border-color: var(--correct);
+            background: rgba(46, 204, 113, 0.2);
+        }
+
+        .option.wrong {
+            border-color: var(--wrong);
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        .option.disabled {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: var(--correct);
+            color: #111;
+        }
+
+        .option.wrong .option-letter {
+            background: var(--wrong);
+            color: white;
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 12px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid var(--correct);
+        }
+
+        .feedback.wrong {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid var(--wrong);
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .feedback.correct .feedback-title { color: var(--correct); }
+        .feedback.wrong .feedback-title { color: var(--wrong); }
+
+        .feedback p {
+            line-height: 1.5;
+            color: #d4c0a8;
+            font-size: 0.95rem;
+        }
+
+        .next-btn-wrap {
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .next-btn-wrap.show {
+            display: block;
+        }
+
+        /* Result screen */
+        .result-card {
+            background: var(--bg-card);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .result-emoji {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-light);
+            margin: 15px 0;
+        }
+
+        .result-message {
+            color: #d4c0a8;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #3a2a00, #5a4000);
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .facts-box {
+            background: #3a1f1f;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .facts-box h3 {
+            color: var(--accent-light);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .facts-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .facts-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.95rem;
+            color: #d4c0a8;
+            line-height: 1.4;
+        }
+
+        .facts-box li:last-child {
+            border-bottom: none;
+        }
+
+        .facts-box li strong {
+            color: var(--gold);
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 500px) {
+            h1 { font-size: 1.4rem; }
+            .question-text { font-size: 1.1rem; }
+            .btn { padding: 14px 30px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🚒</div>
+            <h1>ИСТОРИЯ ПОЖАРНОЙ ОХРАНЫ</h1>
+            <p class="subtitle">Интерактивная викторина по истории России</p>
+        </header>
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="screen active">
+            <div class="start-card">
+                <p>
+                    Проверь свои знания об одной из старейших государственных служб России. 
+                    От «Наказа о градском благочинии» 1649 года до современной системы МЧС.
+                </p>
+                <div class="stats-preview">
+                    <div class="stat-item">
+                        <div class="num">21</div>
+                        <div class="label">вопросов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">~8</div>
+                        <div class="label">минут</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">1649</div>
+                        <div class="label">год начала</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="startGame()">Начать игру</button>
+                <br>
+                <button class="btn btn-secondary" onclick="shareQuiz()" style="margin-top: 14px;">
+                    Поделиться с коллегами
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="screen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="question-counter" id="counter">Вопрос 1 из 21</div>
+            
+            <div class="question-card">
+                <div class="question-text" id="question"></div>
+                <div class="options" id="options"></div>
+                
+                <div class="feedback" id="feedback">
+                    <div class="feedback-title" id="feedback-title"></div>
+                    <p id="feedback-text"></p>
+                </div>
+                
+                <div class="next-btn-wrap" id="next-wrap">
+                    <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Следующий вопрос</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="screen">
+            <div class="result-card">
+                <div class="result-emoji" id="result-emoji">🏆</div>
+                <div class="result-title" id="result-title">Отличный результат!</div>
+                <div class="result-score" id="result-score">10/12</div>
+                <div class="rank-badge" id="rank-badge">Огнеборец</div>
+                <p class="result-message" id="result-message"></p>
+                
+                <div class="facts-box">
+                    <h3>🔥 Ключевые даты истории</h3>
+                    <ul>
+                        <li><strong>30 апреля 1649</strong> — «Наказ о градском благочинии» Алексея Михайловича. Официальная дата рождения пожарной охраны России.</li>
+                        <li><strong>1803</strong> — Первая профессиональная пожарная команда в Санкт-Петербурге.</li>
+                        <li><strong>1857</strong> — Издан первый Пожарный устав России.</li>
+                        <li><strong>17 апреля 1918</strong> — Декрет «Об организации государственных мер борьбы с огнем».</li>
+                        <li><strong>30 апреля 1999</strong> — Установлен День пожарной охраны России.</li>
+                        <li><strong>2002</strong> — Пожарная охрана передана в систему МЧС России.</li>
+                    </ul>
+                </div>
+                
+                <button class="btn btn-primary" onclick="restartGame()">Играть снова</button>
+                <br>
+                <button class="btn btn-secondary" onclick="shareQuiz()" style="margin-top: 14px;">
+                    Поделиться результатом
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            Создано с уважением к героям-огнеборцам 🔥
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "В каком году был подписан «Наказ о градском благочинии», который считается датой рождения профессиональной пожарной охраны России?",
+                options: ["1504 год", "1649 год", "1701 год", "1803 год"],
+                correct: 1,
+                explanation: "30 апреля 1649 года царь Алексей Михайлович подписал «Наказ о градском благочинии». В нём впервые были заложены основы профессиональной пожарной охраны: оплачиваемый штат, постоянное дежурство и механизированные водоливные трубы."
+            },
+            {
+                q: "Кто из русских правителей учредил в Москве пожарно-сторожевую охрану в 1504 году?",
+                options: ["Иван Грозный", "Иван III", "Пётр I", "Алексей Михайлович"],
+                correct: 1,
+                explanation: "При Иване III в 1504 году в Москве была создана пожарно-сторожевая охрана. Также Иван III после пожара 1472 года издал указ о мерах пожарной безопасности."
+            },
+            {
+                q: "Когда в России отмечается День пожарной охраны?",
+                options: ["17 апреля", "30 апреля", "9 мая", "1 сентября"],
+                correct: 1,
+                explanation: "День пожарной охраны отмечается 30 апреля. Эта дата установлена указом Президента РФ в 1999 году в честь «Наказа о градском благочинии» 1649 года."
+            },
+            {
+                q: "В каком городе в 1803 году была организована первая штатная профессиональная пожарная команда?",
+                options: ["Москва", "Санкт-Петербург", "Новгород", "Казань"],
+                correct: 1,
+                explanation: "В 1803 году по указу Александра I в Санкт-Петербурге начала действовать первая профессиональная пожарная команда. В 1804 году такая же команда появилась и в Москве."
+            },
+            {
+                q: "Какой важный документ был издан Александром II в 1857 году?",
+                options: ["Декрет о борьбе с огнём", "Пожарный устав", "Указ о пожарных каланчах", "Наказ о градском благочинии"],
+                correct: 1,
+                explanation: "В 1857 году был издан первый в России Пожарный устав. Он определял порядок устройства пожарных частей, меры предосторожности и правила вознаграждения участников тушения."
+            },
+            {
+                q: "Какой декрет, подписанный 17 апреля 1918 года, положил начало советской пожарной охране?",
+                options: [
+                    "«О создании пожарных частей»",
+                    "«Об организации государственных мер борьбы с огнем»",
+                    "«О передаче пожарной охраны в НКВД»",
+                    "«О всеобщей пожарной повинности»"
+                ],
+                correct: 1,
+                explanation: "17 апреля 1918 года Совнарком принял декрет «Об организации государственных мер борьбы с огнем». Этот документ придал борьбе с пожарами общегосударственное значение."
+            },
+            {
+                q: "До 1999 года профессиональный праздник пожарных в СССР отмечали в другую дату. Какую?",
+                options: ["30 апреля", "17 апреля", "23 февраля", "9 мая"],
+                correct: 1,
+                explanation: "До 1999 года День советской пожарной охраны отмечали 17 апреля — в день подписания декрета 1918 года. Позже праздник перенесли на 30 апреля."
+            },
+            {
+                q: "В каком году пожарная охрана России была передана из системы МВД в систему МЧС?",
+                options: ["1994", "1999", "2002", "2010"],
+                correct: 2,
+                explanation: "В 2002 году Государственная противопожарная служба была передана из МВД России в состав МЧС России, где находится и по сей день."
+            },
+            {
+                q: "Какой федеральный закон, принятый в 1994 году, определил основы обеспечения пожарной безопасности в РФ?",
+                options: [
+                    "«О пожарной безопасности»",
+                    "«О чрезвычайных ситуациях»",
+                    "«О гражданской обороне»",
+                    "«О защите населения»"
+                ],
+                correct: 0,
+                explanation: "21 декабря 1994 года был принят Федеральный закон № 69-ФЗ «О пожарной безопасности». Он определил правовые, экономические и социальные основы обеспечения пожарной безопасности."
+            },
+            {
+                q: "Что из перечисленного впервые появилось в «Наказе о градском благочинии» 1649 года?",
+                options: [
+                    "Пожарные автомобили",
+                    "Оплачиваемый штатный состав и постоянное дежурство",
+                    "Пожарные каланчи",
+                    "Порошковые огнетушители"
+                ],
+                correct: 1,
+                explanation: "Главная ценность Наказа — создание оплачиваемого штата, введение постоянного дежурства (объезд города) и использование механизированных водоливных труб. Это и сделало службу профессиональной."
+            },
+            {
+                q: "Кто из правителей лично участвовал в тушении большого московского пожара 1472 года и после этого издал указ о мерах пожарной безопасности?",
+                options: ["Дмитрий Донской", "Иван III", "Василий Тёмный", "Иван Грозный"],
+                correct: 1,
+                explanation: "Великий князь Иван III лично участвовал в тушении пожара Москвы в 1472 году (получил ожоги) и сразу издал указ о мерах пожарной безопасности в городе."
+            },
+            {
+                q: "Какое техническое средство тушения пожаров уже предусматривалось в «Наказе о градском благочинии» 1649 года?",
+                options: [
+                    "Паровые насосы",
+                    "Механизированные водоливные трубы",
+                    "Пожарные рукава из брезента",
+                    "Автоматические спринклеры"
+                ],
+                correct: 1,
+                explanation: "В Наказе 1649 года уже предусматривалось использование механизированных водоливных труб — прообразов современных пожарных насосов."
+            },
+            // ——— Новые вопросы ———
+            {
+                q: "В каком году президент Борис Ельцин подписал указ об установлении Дня пожарной охраны 30 апреля?",
+                options: ["1991", "1994", "1999", "2002"],
+                correct: 2,
+                explanation: "30 апреля 1999 года Президент РФ Борис Ельцин подписал Указ № 539 «Об установлении Дня пожарной охраны». Дата была выбрана в честь события 1649 года."
+            },
+            {
+                q: "Какое историческое событие произошло в Москве в 1354 году и сильно повлияло на отношение к пожарной безопасности?",
+                options: [
+                    "Почти полное уничтожение города пожаром за два часа",
+                    "Строительство первого каменного Кремля",
+                    "Создание первой пожарной команды",
+                    "Изобретение пожарной лестницы"
+                ],
+                correct: 0,
+                explanation: "В 1354 году страшный пожар практически полностью уничтожил Москву (включая Кремль и посады) всего за два часа. Это стало одним из самых разрушительных пожаров в истории города."
+            },
+            {
+                q: "При каком правителе в середине XIX века началось планомерное создание пожарных команд и строительство пожарных депо по всей России?",
+                options: ["Александр I", "Николай I", "Александр II", "Николай II"],
+                correct: 1,
+                explanation: "При Николае I началось планомерное создание профессиональных пожарных команд и повсеместное строительство пожарных депо. Это был важный этап централизации пожарной службы."
+            },
+            {
+                q: "В каком году в России появился первый отечественный пожарный автомобиль?",
+                options: ["1892", "1907", "1913", "1920"],
+                correct: 2,
+                explanation: "Первый отечественный пожарный автомобиль был создан в 1913 году. До этого (с 1907 года) в Москве уже использовались импортные пожарные автомобили."
+            },
+            {
+                q: "Какой документ 1649 года (кроме «Наказа о градском благочинии») также содержал статьи о пожарной безопасности?",
+                options: [
+                    "Судебник Ивана III",
+                    "Соборное уложение",
+                    "Русская Правда",
+                    "Указ о единонаследии"
+                ],
+                correct: 1,
+                explanation: "В Соборном уложении 1649 года восемь статей строго регламентировали соблюдение правил пожарной безопасности в городах, сёлах и лесах."
+            },
+            {
+                q: "Кто в 1777 году изобрёл одну из первых в мире раздвижных пожарных лестниц высотой около 20 метров?",
+                options: ["Пётр Дальгрен", "Иван Ползунов", "Кулибин", "Яков Брюс"],
+                correct: 0,
+                explanation: "В 1777 году Пётр Дальгрен создал раздвижную пожарную лестницу высотой около 20 метров — одно из первых таких устройств в мире."
+            },
+            {
+                q: "В каком году в России впервые вышел специализированный журнал «Пожарный» и была проведена первая пожарная выставка?",
+                options: ["1857", "1875", "1892", "1906"],
+                correct: 2,
+                explanation: "В 1892 году состоялась первая пожарная выставка и начал выходить журнал «Пожарный» — важные шаги в развитии пожарной культуры и обмена опытом."
+            },
+            {
+                q: "Что произошло в 1920 году в системе управления пожарной охраной Советской России?",
+                options: [
+                    "Создан Центральный пожарный отдел в составе Наркомата внутренних дел",
+                    "Все пожарные команды передали в армию",
+                    "Отменили профессиональную пожарную службу",
+                    "Ввели обязательную пожарную повинность для всех мужчин"
+                ],
+                correct: 0,
+                explanation: "В 1920 году был создан Центральный пожарный отдел в составе НКВД, на который возложили руководство пожарной охраной по всей стране."
+            },
+            {
+                q: "Какой указ Ивана Грозного (середина XVI века) обязывал жителей иметь в домах средства пожаротушения?",
+                options: [
+                    "Указ 1547 года после большого московского пожара",
+                    "Указ 1549 года о пожарной безопасности",
+                    "Судебник 1550 года",
+                    "Указ о опричнине"
+                ],
+                correct: 1,
+                explanation: "В 1549 году Иван Грозный издал указ о пожарной безопасности, который обязывал обывателей иметь первичные средства пожаротушения в каждом доме."
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+        let answered = false;
+
+        function startGame() {
+            current = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('result-screen').classList.remove('active');
+            document.getElementById('quiz-screen').classList.add('active');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const q = questions[current];
+            
+            document.getElementById('counter').textContent = `Вопрос ${current + 1} из ${questions.length}`;
+            document.getElementById('progress').style.width = `${((current) / questions.length) * 100}%`;
+            document.getElementById('question').textContent = q.q;
+            
+            const optionsEl = document.getElementById('options');
+            optionsEl.innerHTML = '';
+            
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + i)}</span> ${opt}`;
+                div.onclick = () => selectOption(i);
+                optionsEl.appendChild(div);
+            });
+            
+            document.getElementById('feedback').classList.remove('show', 'correct', 'wrong');
+            document.getElementById('next-wrap').classList.remove('show');
+            
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = current === questions.length - 1 ? 'Узнать результат' : 'Следующий вопрос';
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            answered = true;
+            
+            const q = questions[current];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((opt, i) => {
+                opt.classList.add('disabled');
+                if (i === q.correct) {
+                    opt.classList.add('correct');
+                } else if (i === index && index !== q.correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+            
+            const feedback = document.getElementById('feedback');
+            const title = document.getElementById('feedback-title');
+            const text = document.getElementById('feedback-text');
+            
+            if (index === q.correct) {
+                score++;
+                feedback.classList.add('correct');
+                title.textContent = '✓ Верно!';
+            } else {
+                feedback.classList.add('wrong');
+                title.textContent = '✗ Неверно';
+            }
+            
+            text.textContent = q.explanation;
+            feedback.classList.add('show');
+            document.getElementById('next-wrap').classList.add('show');
+            
+            document.getElementById('progress').style.width = `${((current + 1) / questions.length) * 100}%`;
+        }
+
+        function nextQuestion() {
+            current++;
+            if (current < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.remove('active');
+            document.getElementById('result-screen').classList.add('active');
+            
+            const percent = Math.round((score / questions.length) * 100);
+            document.getElementById('result-score').textContent = `${score}/${questions.length}`;
+            
+            let emoji, title, rank, message;
+            
+            if (percent >= 90) {
+                emoji = '🏆';
+                title = 'Легенда огнеборцев!';
+                rank = 'Главный пожарный';
+                message = 'Ты отлично знаешь историю пожарной охраны России. Настоящий знаток и патриот службы!';
+            } else if (percent >= 70) {
+                emoji = '🚒';
+                title = 'Отличный результат!';
+                rank = 'Опытный огнеборец';
+                message = 'Очень достойный уровень знаний. Ты хорошо ориентируешься в ключевых событиях истории службы.';
+            } else if (percent >= 50) {
+                emoji = '🔥';
+                title = 'Хороший старт!';
+                rank = 'Пожарный';
+                message = 'Неплохой результат. Есть над чем поработать, но основа уже есть. Попробуй ещё раз!';
+            } else {
+                emoji = '📘';
+                title = 'Есть куда расти';
+                rank = 'Курсант';
+                message = 'История пожарной охраны очень богата. Пройди викторину ещё раз и запомни ключевые даты — они того стоят!';
+            }
+            
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('rank-badge').textContent = rank;
+            document.getElementById('result-message').textContent = message;
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        function shareQuiz() {
+            const title = "История пожарной охраны России — Викторина";
+            const text = "Проверь свои знания по истории пожарной охраны! 21 вопрос от 1649 года до наших дней. Для настоящих огнеборцев 🚒🔥";
+            const url = window.location.href;
+
+            if (navigator.share) {
+                // На телефонах откроется системное меню «Поделиться»
+                navigator.share({
+                    title: title,
+                    text: text,
+                    url: url
+                }).catch(() => {
+                    copyLink(url);
+                });
+            } else {
+                // На компьютере просто копируем ссылку
+                copyLink(url);
+            }
+        }
+
+        function copyLink(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                alert("Ссылка скопирована!\nОтправь её коллегам в мессенджер или на почту.");
+            }).catch(() => {
+                // Запасной вариант
+                prompt("Скопируй ссылку вручную:", url);
+            });
+        }
+    </script>
+</body>
+</html>
