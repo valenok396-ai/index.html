@@ -3,19 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>История пожарной охраны России — Викторина для огнеборцев</title>
-    <meta name="description" content="Интерактивная викторина по истории пожарной охраны России. 21 вопрос от 1649 года до наших дней. Для пожарных, курсантов и всех, кто интересуется службой.">
-    <meta name="theme-color" content="#ff3c00">
-    
-    <!-- Open Graph для красивого превью при отправке ссылки -->
-    <meta property="og:title" content="История пожарной охраны России — Викторина">
-    <meta property="og:description" content="Проверь свои знания! 21 вопрос по истории одной из старейших служб России. Для огнеборцев и всех интересующихся.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ru_RU">
-    
-    <!-- Иконка вкладки (эмодзи-пожарная машина) -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚒</text></svg>">
-    
+    <title>История пожарной охраны России — Викторина</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Press+Start+2P&display=swap');
 
@@ -54,7 +42,7 @@
             content: '';
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: 
+            background:
                 radial-gradient(circle at 20% 30%, rgba(255, 60, 0, 0.08) 0%, transparent 40%),
                 radial-gradient(circle at 80% 70%, rgba(255, 100, 0, 0.06) 0%, transparent 40%);
             pointer-events: none;
@@ -94,7 +82,6 @@
             font-size: 1rem;
         }
 
-        /* Screens */
         .screen {
             display: none;
             animation: fadeIn 0.4s ease;
@@ -109,7 +96,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Start screen */
         .start-card {
             background: var(--bg-card);
             border: 2px solid rgba(255, 60, 0, 0.3);
@@ -184,7 +170,6 @@
             background: rgba(255, 60, 0, 0.15);
         }
 
-        /* Progress */
         .progress-bar {
             height: 8px;
             background: #3a1f1f;
@@ -208,7 +193,6 @@
             font-size: 0.95rem;
         }
 
-        /* Question card */
         .question-card {
             background: var(--bg-card);
             border: 2px solid rgba(255, 60, 0, 0.25);
@@ -295,7 +279,6 @@
             color: white;
         }
 
-        /* Feedback */
         .feedback {
             margin-top: 22px;
             padding: 18px;
@@ -343,7 +326,6 @@
             display: block;
         }
 
-        /* Result screen */
         .result-card {
             background: var(--bg-card);
             border: 2px solid rgba(255, 215, 0, 0.3);
@@ -452,17 +434,13 @@
         <div id="start-screen" class="screen active">
             <div class="start-card">
                 <p>
-                    Проверь свои знания об одной из старейших государственных служб России. 
+                    Проверь свои знания об одной из старейших государственных служб России.
                     От «Наказа о градском благочинии» 1649 года до современной системы МЧС.
                 </p>
                 <div class="stats-preview">
                     <div class="stat-item">
-                        <div class="num">21</div>
+                        <div class="num">12</div>
                         <div class="label">вопросов</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="num">~8</div>
-                        <div class="label">минут</div>
                     </div>
                     <div class="stat-item">
                         <div class="num">1649</div>
@@ -470,10 +448,6 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" onclick="startGame()">Начать игру</button>
-                <br>
-                <button class="btn btn-secondary" onclick="shareQuiz()" style="margin-top: 14px;">
-                    Поделиться с коллегами
-                </button>
             </div>
         </div>
 
@@ -482,17 +456,17 @@
             <div class="progress-bar">
                 <div class="progress-fill" id="progress"></div>
             </div>
-            <div class="question-counter" id="counter">Вопрос 1 из 21</div>
-            
+            <div class="question-counter" id="counter">Вопрос 1 из 12</div>
+
             <div class="question-card">
                 <div class="question-text" id="question"></div>
                 <div class="options" id="options"></div>
-                
+
                 <div class="feedback" id="feedback">
                     <div class="feedback-title" id="feedback-title"></div>
                     <p id="feedback-text"></p>
                 </div>
-                
+
                 <div class="next-btn-wrap" id="next-wrap">
                     <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Следующий вопрос</button>
                 </div>
@@ -507,7 +481,7 @@
                 <div class="result-score" id="result-score">10/12</div>
                 <div class="rank-badge" id="rank-badge">Огнеборец</div>
                 <p class="result-message" id="result-message"></p>
-                
+
                 <div class="facts-box">
                     <h3>🔥 Ключевые даты истории</h3>
                     <ul>
@@ -515,16 +489,12 @@
                         <li><strong>1803</strong> — Первая профессиональная пожарная команда в Санкт-Петербурге.</li>
                         <li><strong>1857</strong> — Издан первый Пожарный устав России.</li>
                         <li><strong>17 апреля 1918</strong> — Декрет «Об организации государственных мер борьбы с огнем».</li>
-                        <li><strong>30 апреля 1999</strong> — Установлен День пожарной охраны России.</li>
-                        <li><strong>2002</strong> — Пожарная охрана передана в систему МЧС России.</li>
+        <li><strong>30 апреля 1999</strong> — Установлен День пожарной охраны России.</li>
+        <li><strong>2002</strong> — Пожарная охрана передана в систему МЧС России.</li>
                     </ul>
                 </div>
-                
+
                 <button class="btn btn-primary" onclick="restartGame()">Играть снова</button>
-                <br>
-                <button class="btn btn-secondary" onclick="shareQuiz()" style="margin-top: 14px;">
-                    Поделиться результатом
-                </button>
             </div>
         </div>
 
@@ -532,7 +502,6 @@
             Создано с уважением к героям-огнеборцам 🔥
         </footer>
     </div>
-
     <script>
         const questions = [
             {
@@ -626,81 +595,6 @@
                 ],
                 correct: 1,
                 explanation: "В Наказе 1649 года уже предусматривалось использование механизированных водоливных труб — прообразов современных пожарных насосов."
-            },
-            // ——— Новые вопросы ———
-            {
-                q: "В каком году президент Борис Ельцин подписал указ об установлении Дня пожарной охраны 30 апреля?",
-                options: ["1991", "1994", "1999", "2002"],
-                correct: 2,
-                explanation: "30 апреля 1999 года Президент РФ Борис Ельцин подписал Указ № 539 «Об установлении Дня пожарной охраны». Дата была выбрана в честь события 1649 года."
-            },
-            {
-                q: "Какое историческое событие произошло в Москве в 1354 году и сильно повлияло на отношение к пожарной безопасности?",
-                options: [
-                    "Почти полное уничтожение города пожаром за два часа",
-                    "Строительство первого каменного Кремля",
-                    "Создание первой пожарной команды",
-                    "Изобретение пожарной лестницы"
-                ],
-                correct: 0,
-                explanation: "В 1354 году страшный пожар практически полностью уничтожил Москву (включая Кремль и посады) всего за два часа. Это стало одним из самых разрушительных пожаров в истории города."
-            },
-            {
-                q: "При каком правителе в середине XIX века началось планомерное создание пожарных команд и строительство пожарных депо по всей России?",
-                options: ["Александр I", "Николай I", "Александр II", "Николай II"],
-                correct: 1,
-                explanation: "При Николае I началось планомерное создание профессиональных пожарных команд и повсеместное строительство пожарных депо. Это был важный этап централизации пожарной службы."
-            },
-            {
-                q: "В каком году в России появился первый отечественный пожарный автомобиль?",
-                options: ["1892", "1907", "1913", "1920"],
-                correct: 2,
-                explanation: "Первый отечественный пожарный автомобиль был создан в 1913 году. До этого (с 1907 года) в Москве уже использовались импортные пожарные автомобили."
-            },
-            {
-                q: "Какой документ 1649 года (кроме «Наказа о градском благочинии») также содержал статьи о пожарной безопасности?",
-                options: [
-                    "Судебник Ивана III",
-                    "Соборное уложение",
-                    "Русская Правда",
-                    "Указ о единонаследии"
-                ],
-                correct: 1,
-                explanation: "В Соборном уложении 1649 года восемь статей строго регламентировали соблюдение правил пожарной безопасности в городах, сёлах и лесах."
-            },
-            {
-                q: "Кто в 1777 году изобрёл одну из первых в мире раздвижных пожарных лестниц высотой около 20 метров?",
-                options: ["Пётр Дальгрен", "Иван Ползунов", "Кулибин", "Яков Брюс"],
-                correct: 0,
-                explanation: "В 1777 году Пётр Дальгрен создал раздвижную пожарную лестницу высотой около 20 метров — одно из первых таких устройств в мире."
-            },
-            {
-                q: "В каком году в России впервые вышел специализированный журнал «Пожарный» и была проведена первая пожарная выставка?",
-                options: ["1857", "1875", "1892", "1906"],
-                correct: 2,
-                explanation: "В 1892 году состоялась первая пожарная выставка и начал выходить журнал «Пожарный» — важные шаги в развитии пожарной культуры и обмена опытом."
-            },
-            {
-                q: "Что произошло в 1920 году в системе управления пожарной охраной Советской России?",
-                options: [
-                    "Создан Центральный пожарный отдел в составе Наркомата внутренних дел",
-                    "Все пожарные команды передали в армию",
-                    "Отменили профессиональную пожарную службу",
-                    "Ввели обязательную пожарную повинность для всех мужчин"
-                ],
-                correct: 0,
-                explanation: "В 1920 году был создан Центральный пожарный отдел в составе НКВД, на который возложили руководство пожарной охраной по всей стране."
-            },
-            {
-                q: "Какой указ Ивана Грозного (середина XVI века) обязывал жителей иметь в домах средства пожаротушения?",
-                options: [
-                    "Указ 1547 года после большого московского пожара",
-                    "Указ 1549 года о пожарной безопасности",
-                    "Судебник 1550 года",
-                    "Указ о опричнине"
-                ],
-                correct: 1,
-                explanation: "В 1549 году Иван Грозный издал указ о пожарной безопасности, который обязывал обывателей иметь первичные средства пожаротушения в каждом доме."
             }
         ];
 
@@ -721,14 +615,14 @@
         function showQuestion() {
             answered = false;
             const q = questions[current];
-            
+
             document.getElementById('counter').textContent = `Вопрос ${current + 1} из ${questions.length}`;
             document.getElementById('progress').style.width = `${((current) / questions.length) * 100}%`;
             document.getElementById('question').textContent = q.q;
-            
+
             const optionsEl = document.getElementById('options');
             optionsEl.innerHTML = '';
-            
+
             q.options.forEach((opt, i) => {
                 const div = document.createElement('div');
                 div.className = 'option';
@@ -736,10 +630,10 @@
                 div.onclick = () => selectOption(i);
                 optionsEl.appendChild(div);
             });
-            
+
             document.getElementById('feedback').classList.remove('show', 'correct', 'wrong');
             document.getElementById('next-wrap').classList.remove('show');
-            
+
             const nextBtn = document.getElementById('next-btn');
             nextBtn.textContent = current === questions.length - 1 ? 'Узнать результат' : 'Следующий вопрос';
         }
@@ -747,10 +641,10 @@
         function selectOption(index) {
             if (answered) return;
             answered = true;
-            
+
             const q = questions[current];
             const options = document.querySelectorAll('.option');
-            
+
             options.forEach((opt, i) => {
                 opt.classList.add('disabled');
                 if (i === q.correct) {
@@ -759,11 +653,11 @@
                     opt.classList.add('wrong');
                 }
             });
-            
+
             const feedback = document.getElementById('feedback');
             const title = document.getElementById('feedback-title');
             const text = document.getElementById('feedback-text');
-            
+
             if (index === q.correct) {
                 score++;
                 feedback.classList.add('correct');
@@ -772,11 +666,11 @@
                 feedback.classList.add('wrong');
                 title.textContent = '✗ Неверно';
             }
-            
+
             text.textContent = q.explanation;
             feedback.classList.add('show');
             document.getElementById('next-wrap').classList.add('show');
-            
+
             document.getElementById('progress').style.width = `${((current + 1) / questions.length) * 100}%`;
         }
 
@@ -792,12 +686,12 @@
         function showResult() {
             document.getElementById('quiz-screen').classList.remove('active');
             document.getElementById('result-screen').classList.add('active');
-            
+
             const percent = Math.round((score / questions.length) * 100);
             document.getElementById('result-score').textContent = `${score}/${questions.length}`;
-            
+
             let emoji, title, rank, message;
-            
+
             if (percent >= 90) {
                 emoji = '🏆';
                 title = 'Легенда огнеборцев!';
@@ -819,7 +713,7 @@
                 rank = 'Курсант';
                 message = 'История пожарной охраны очень богата. Пройди викторину ещё раз и запомни ключевые даты — они того стоят!';
             }
-            
+
             document.getElementById('result-emoji').textContent = emoji;
             document.getElementById('result-title').textContent = title;
             document.getElementById('rank-badge').textContent = rank;
@@ -828,35 +722,6 @@
 
         function restartGame() {
             startGame();
-        }
-
-        function shareQuiz() {
-            const title = "История пожарной охраны России — Викторина";
-            const text = "Проверь свои знания по истории пожарной охраны! 21 вопрос от 1649 года до наших дней. Для настоящих огнеборцев 🚒🔥";
-            const url = window.location.href;
-
-            if (navigator.share) {
-                // На телефонах откроется системное меню «Поделиться»
-                navigator.share({
-                    title: title,
-                    text: text,
-                    url: url
-                }).catch(() => {
-                    copyLink(url);
-                });
-            } else {
-                // На компьютере просто копируем ссылку
-                copyLink(url);
-            }
-        }
-
-        function copyLink(url) {
-            navigator.clipboard.writeText(url).then(() => {
-                alert("Ссылка скопирована!\nОтправь её коллегам в мессенджер или на почту.");
-            }).catch(() => {
-                // Запасной вариант
-                prompt("Скопируй ссылку вручную:", url);
-            });
         }
     </script>
 </body>
